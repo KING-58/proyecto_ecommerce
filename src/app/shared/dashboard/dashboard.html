@@ -1,0 +1,38 @@
+<mat-toolbar>
+    <button matIconButton
+    matTooltip="MENU"
+    matTooltipPosition="below"
+    (click)="drawer.toggle()">
+        <mat-icon>menu</mat-icon>
+    </button>
+    <span>MI PANEL ADMINISTRATIVO</span>
+    <span class="spacer"></span>
+    <button matIconButton>
+        <mat-icon>light_mode</mat-icon>
+    </button>
+
+    <app-setting-menu>
+
+    </app-setting-menu>
+
+   
+
+</mat-toolbar>
+<mat-drawer-container>
+    <mat-drawer mode="side" 
+     opened
+     #drawer
+     [mode]="isMobile()?'over':'side'"
+     [opened]="!isMobile()"
+     position="start">
+        <app-drawer-menu
+           
+            (itemClicked)="onNavigation()">
+
+        </app-drawer-menu>
+    </mat-drawer>
+    
+    <mat-drawer-content style="padding:20px;">
+        <router-outlet></router-outlet>
+    </mat-drawer-content>
+</mat-drawer-container>

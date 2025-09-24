@@ -1,0 +1,34 @@
+@use '@angular/material' as mat;
+
+mat-toolbar {
+  @include mat.toolbar-overrides((
+    container-background-color: var(--mat-sys-primary),
+    container-text-color: var(--mat-sys-on-primary),
+  ));
+
+  @include mat.icon-button-overrides((
+    icon-color: var(--mat-sys-on-primary),
+  ));
+}
+
+
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.style-container {
+  width: auto;
+  height: 95vh;
+  margin: 1px;
+}
+
+mat-drawer-container {
+  height: 95vh;  
+}
+
+mat-drawer {
+  border-right: 2px solid #1127e9ef;
+  border-radius: 0;
+  width: 250px;
+}
